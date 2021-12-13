@@ -1,4 +1,4 @@
-###Snowflake Objects
+### Snowflake Objects
 
 ## 1.Warehouses
 -cluster of compute resources
