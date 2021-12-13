@@ -191,9 +191,9 @@ class Calculator
 ***
 
 
-**L-Liskov substitution**
+## L-Liskov substitution
 
-Podstawienia Liskov
+**Podstawienia Liskov**
 
 -dziedziczenia planować i używać tak, by klasy pochodne mogły używać wszystkich metod z klasy bazowej. 
 
