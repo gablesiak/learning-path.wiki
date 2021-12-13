@@ -11,4 +11,4 @@ SOLID principles
 
 ### -Snowflake Basis
 
-Snowflake Objects overview
+[Snowflake Objects Overview](https://github.com/gablesiak/learning-path/wiki/Snowflake-Objects)
