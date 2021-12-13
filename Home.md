@@ -5,7 +5,7 @@
 
 ### -Core Dev Skills
 
-SOLID principles
+[SOLID Principles](https://github.com/gablesiak/learning-path/wiki/SOLID-Principles)
 
 ### -Go Basis
 
