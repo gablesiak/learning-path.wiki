@@ -1,6 +1,6 @@
-Snowflake Objects
+### ## Snowflake Objects
 
-1.	Warehouses
+## 1.Warehouses
 -cluster of compute resources
 -provides the required resources (CPU, memory, temp stage)
 -used to perform operations like: SELECT, DELETE, INSERT, UPDATE, COPY INTO)
@@ -11,17 +11,11 @@ Snowflake Objects
 How to create:
 Snowflake->Warehouses -> Create -> Choose Name&Size – other settings optional
 
- 
-
-
 Example:
 
 CREATE OR REPLACE WAREHOUSE my_wh WITH WAREHOUSE_SIZE='X-LARGE';
 
-
-
-
-2.	Roles
+## 2.Roles
 -Defines which access can be/is granted.
 -Roles are assigned to users
 -Hierarchy can be created -> assigning roles to other roles
@@ -48,18 +42,18 @@ USERADMIN:
 SYSADMIN:
 -create warehouses/databases
 
-3.	Databases
+## 3.Databases
 -logical containers
 -all data is maintained in databases
 -Each database consists 1 or more schemas
 -no limits for number of databases, schemas or objects that can be created
 
-4.	Schemas
+## 4.Schemas
 -logical groups of database objects (such as tables and views)
 -each schema belongs to single database
 -database+schema=namespace
 
-5.	Tables 
+## 5.Tables 
 
 Table types:
 
@@ -105,7 +99,7 @@ Fail-safe:
 -better not to use for retrieving historical data – expensive
 
 
-6.	Views
+## 6.Views
 -allows the result of a query to be accessed as if it’s table
 -purposes: combining, segregation, protecting data
  
@@ -144,7 +138,7 @@ Alter view – modifies the properties for existing view:
 -converting to secure view
 -comments for view
 
-7.	Constraints
+## 7.Constraints
 
 Available funcionalities:
 -Unique primary/foreign keys
@@ -154,7 +148,7 @@ Available funcionalities:
 
 Snowflake supports defining and maintaining constraints, but does not enforce them, except for NOT NULL constraints, which are always enforced.
 
-8.	Table clustering keys
+## 8.Table clustering keys
 
 -subset of columns in table that are explicitly designated to co-locate data in the same micro-partitions
 -useful for very large tables
@@ -163,7 +157,7 @@ Snowflake supports defining and maintaining constraints, but does not enforce th
 -better column compression
 
 
-9.	Stored Procedures/ User defined functions
+## 9.Stored Procedures/ User defined functions
 
 -similar to functions
 -created once, can be executed many times
@@ -174,14 +168,14 @@ Snowflake supports defining and maintaining constraints, but does not enforce th
 -it helps in access delegating. Can empower user to run the procedure, even if without it user don’t have enough privileges. 
 
 
-10.	Sequences
+## 10.Sequences
 
 -used to generate unique numer accross sessions and statements.
 -can be used to generate values for primary key/any column that requires unique value
 
 
 
-11.	Stages/File formats
+## 11.Stages/File formats
 
 -locations used to store data.
 -can include directory table. It stores a catalog of staged files in cloud storage
@@ -221,7 +215,7 @@ External Stage:
 -loading/unloading data can by directly done using COPY INTO
 -GET PUT – not supported
 
-12.	Pipes/Snowpipes
+## 12.Pipes/Snowpipes
 
 -enables loading data from files as soon as they’re available in a stage. 
 -data can be loaded in micro-batches, making it available for user within minutes, rather than manually executing COPY statements
@@ -232,7 +226,7 @@ External Stage:
 *details in separate file*
 
 
-13.	External tables 
+## 13.External tables 
 
 -data is stored in external stage
 -store file-level metadata about files (filename, version, relations)
@@ -242,7 +236,7 @@ External Stage:
 -can be used for query/join operations
 -views based on external tables can be created
 
-14.	Data shares
+## 14.Data shares
 
 -secure data sharing enables sharing objects in a database in your account with other accounts
 -objects that can be shared: tables, external tables, secure views and materialized views, secure UDFs
@@ -250,7 +244,7 @@ External Stage:
 -provider creates a share of a database, specify objects to share.
 -consumer side – read only database is created from share. Access configuration – the same as usual
 
-15.	Tasks
+## 15.Tasks
 
 -can execute single SQL statement/call to a stored procedure
 -can be combined with table streams
@@ -275,8 +269,8 @@ External Stage:
 
 
 
-RESOURCES QUICK ACCESS
-Description	Link
+### RESOURCES QUICK ACCESS
+
 Official Snowflake Docs	https://docs.snowflake.com/en/index.html
 
 Snowflake/SQL blog by data engineer	https://www.alisa-in.tech/
