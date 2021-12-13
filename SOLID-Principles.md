@@ -52,7 +52,7 @@ class Person
 -konieczne byłoby kopiowanie kodu w wielu miejscach
 
 
-**Corrected version**
+**Corrected version:**
 
 ```
 class Address
@@ -146,7 +146,7 @@ class Calculator
 
 -dodanie nowej figury => modyfikacja klasy
 
-**Corrected code:**
+**Corrected version:**
 
 ```
 abstract class Shape
@@ -230,7 +230,8 @@ public class Penguin : Bird
 
 -jeśli wymusimy skorzystanie z klasy bazowej, klasy dziedziczące zostaną obarczone błędami logicznymi
 
-**Corrected Code example:**
+**Corrected version:**
+
 ```public abstract class FlyingBird
 {
     public void Fly() { }       
@@ -332,7 +333,7 @@ public class UserProfile : IAccount
 
 -wymusza to dodawanie exception
 
-**Correct code example**
+**Corrected version:**
 
 ```public interface ICreateU
 {
@@ -426,7 +427,7 @@ public class UserProfile : IEditU
 -sendmessage – metdoy z 2 powiązanych klas
 
 
-**Corrected code**
+**Corrected version:**
 
 ```public interface IMessage
 {
