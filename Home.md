@@ -1,1 +1,5 @@
-Welcome to the learning-path wiki!
+Documentation for project.
+-Azure Basis
+-Core Dev Skills
+-Go Basis
+-Snowflake Basis
