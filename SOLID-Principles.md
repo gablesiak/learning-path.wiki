@@ -1,14 +1,16 @@
 ## S – Single Responsibility 
 
-**Zasada pojedynczej odpowiedzialności**
+-class should only have one responsibility
 
--klasa powinna być odpowiedzialna za jedną rzecz => powinien istnieć tylko jeden konkretny powód do modyfikacji danej klasy.
+-class should only have one reason to change
 
--zwiększa to ilość klas w programie, ale ułatwia czytelność i późniejszy maintanance
+-amount of classes in project increases, but it makes it easier to read/maintain
 
--pomaga w unikaniu „spaghetti code”/scyzoryka
+-class with one responsibility will have far fewer test cases
 
--klasy mają być atomowe – najlepiej jak nie da się ich już pomniejszyć
+-less functionality in a single class will have fewer dependencies
+
+-atomic classes -> impossible to reduce
 
 **Wrong code example:**
 
@@ -41,15 +43,15 @@ class Person
 }
 ```
 
-**Błędy:**
+**Errors:**
 
--zawiera metodę walidacji maila – nie powinien to być obowiązek tej klasy
+-contains mail validation method, it shouldn't be a responsibility of this particular class
 
--nie powinna zawierać atrybutów, które nie są z nią powiązane – adres
+-it should not contain attributes that are not related to it - address
 
--problem z walidacją adresu w innym miejscu – konieczne byłoby użycie klasy person.
+-problem with address validation in other places - it'd require to use class person  
 
--konieczne byłoby kopiowanie kodu w wielu miejscach
+-it'd be necessary to copy the code in many places
 
 
 **Corrected version:**
@@ -89,22 +91,20 @@ class EmailValidator
 
 
 ```
--rozbicie na 3 klasy
+-splited into 3 classes
 
--każda ma pojedyncze zadanie
+-each class have single responsibility
 
 
 ***
 
 ## O-Open/Closed
 
-**Zasada otwarte zamknięte**
+-classes should be open for extension but closed for modification
 
--elementy systemu powinny być otwarte na rozbudowę, ale zamknięte na modyfikacje
+-it stops from modifying existing code and causing potential new issues
 
--klasy powinno się pisać tak, aby możliwe było dodanie nowych funkcjonalności, bez konieczności modyfikacji.
-
--dlaczego => modyfikacje mogą powodować awarie w innym miejscu
+-exception - fixing bugs in existing code
 
 **Wrong code example:**
 
@@ -142,9 +142,9 @@ class Calculator
 ```
 
 
-**Błędy**
+**Errors:**
 
--dodanie nowej figury => modyfikacja klasy
+-adding a new shape => class modification
 
 **Corrected version:**
 
@@ -185,7 +185,7 @@ class Calculator
 
 ```
 
--Metody klasy bazowej są poprawnie wykorzystane przy dziedziczeniu
+-Base class methods are used correctly for inheritance
 
 
 ***
@@ -193,13 +193,11 @@ class Calculator
 
 ## L-Liskov substitution
 
-**Podstawienia Liskov**
+-Plan and use inheritance so that derived classes can use all the methods from the base class.
 
--dziedziczenia planować i używać tak, by klasy pochodne mogły używać wszystkich metod z klasy bazowej. 
+-the rule is broken most often with too general polymorphism
 
--zasada łamana najczęściej przy zbyt ogólnym polimorfizmie
-
--klasy pochodne nadpisują metody klasy bazowej, zastępując jej niepasującą logikę
+-derived classes override the base class's methods, replacing its mismatched logic
 
 **Wrong code example:**
 ```
@@ -226,9 +224,9 @@ public class Penguin : Bird
 
 
 ```
-**Błędy:**
+**Errors:**
 
--jeśli wymusimy skorzystanie z klasy bazowej, klasy dziedziczące zostaną obarczone błędami logicznymi
+-if we force the use of the base class, the inheriting classes will be affected with logical errors
 
 **Corrected version:**
 
@@ -258,7 +256,7 @@ public class Penguin : WalkingBird
     }       
 ```
 
--Metody klasy bazowej są poprawnie wykorzystane przy dziedziczeniu
+-Base class methods are used correctly for inheritance
 
 
 
@@ -267,19 +265,17 @@ public class Penguin : WalkingBird
 
 ## I-Interface Segregation Principle
 
-**Zasada segregacji interfejsów**
+-orderliness in interfaces
 
--porządek w interfejsach
+-maximum atomicity
 
--maksymalna atomowość
+-simplification of interface/base class
 
--uproszczenie interfejsu/klasy bazowej
+-more dedicated interfaces better than one general 
 
--wiele dedykowanych interfejsów lepsze niż jeden ogólny
+-future issues with inheritance
 
--powoduje problemy z późniejszym dziedziczeniem
-
--problemy z metodami, które są później zbędne w danym fragmencie kodu
+-problems with methods that are later unnecessary in other code snippet
 
 
 **Wrong code example:**
@@ -325,13 +321,13 @@ public class UserProfile : IAccount
 
 ```
 
-**Błędy:**
+**Errors:**
 
--IAccount zawiera 4 metody
+-IAccount contains 4 methods
 
--Klasy Register i UserProfile dziedziczą z interfejsu wszystkie metody, nie wszystkie są potrzebne
+-Classes Register i UserProfile inherit all methods from interface, not all of them are necessary
 
--wymusza to dodawanie exception
+-this forces an addition of exception
 
 **Corrected version:**
 
@@ -376,9 +372,9 @@ public class UserProfile : IEditU
     }       
 }
 ```
--dziedziczenie dodane odpowiednio do potrzeby
+-inheritance added as needed
 
--mniejsze interfejsy
+-smaller interfaces
 
 
 
@@ -386,14 +382,12 @@ public class UserProfile : IEditU
 
 ## D-Dependecy Inversion Principle
 
-**Zasada odwrócenia zależności**
 
--wszystkie zależności powinny w jak największym stopniu zależeć od abstrakcji, a nie od konkretnego typu
+-all dependencies should depend as much as possible on abstraction and not on a specific type
 
--zależność np. dziedziczenie
+-dependence, e.g. inheritance
 
--klasy z logiką biznesową nie powinny być zależne od klas, które nie odgrywają kluczowej roli
-
+-business logic classes should not be dependent on non-core classes
 
 **Wrong code example:**
 
@@ -418,13 +412,13 @@ public class UserProfile : IEditU
 }
 ```
 
-**Błędy:**
+**Errors:**
 
--klasa message w konstruktorze tworzy 2 obiekty na podstawie SMS i mail 
+-class message creates 2 objects in constructor, based on SMS and mail
 
--klasa wyższego poziomu zależy od klas niższego poziomu.
+-the upper-level class depends on the lower-level classes
 
--sendmessage – metdoy z 2 powiązanych klas
+-sendmessage – methods from 2 related classes
 
 
 **Corrected version:**
@@ -465,9 +459,9 @@ public class Message
     }
 }
 ```
--abstrakcja – interfejs definiuje metodę send
+-abstraction – interface defines send method
 
--usunięte zależności między klasami wysokiego i niskiego poziomu
+-dependencies between high and low level classes removed
 
 
 
