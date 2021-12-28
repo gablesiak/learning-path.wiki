@@ -13,10 +13,10 @@
 
 -scalable 
 
-How to create:
+**How to create:**
 Snowflake->Warehouses -> Create -> Choose Name&Size – other settings optional
 
-Example:
+**Example:**
 
 CREATE OR REPLACE WAREHOUSE my_wh WITH WAREHOUSE_SIZE='X-LARGE';
 
@@ -135,7 +135,7 @@ CREATE OR REPLACE WAREHOUSE my_wh WITH WAREHOUSE_SIZE='X-LARGE';
 https://docs.snowflake.com/en/sql-reference/sql/create-table.html
 
 
-**Time travel: **
+**Time travel:**
 
 -availability to retrieve older versions of objects up to 90 days in the past
 
@@ -214,7 +214,7 @@ https://docs.snowflake.com/en/sql-reference/sql/create-table.html
 
 -really don’t know what to put here and what’s the purpose of that kind of view
 
-**Alter view **– modifies the properties for existing view:
+**Alter view**– modifies the properties for existing view:
 
 -renaming view,
 
@@ -223,7 +223,7 @@ https://docs.snowflake.com/en/sql-reference/sql/create-table.html
 -comments for view
 
 
-**## 7.Constraints**
+## 7.Constraints
 
 Available funcionalities:
 
@@ -251,7 +251,7 @@ Snowflake supports defining and maintaining constraints, but does not enforce th
 -better column compression
 
 
-## 9.Stored Procedures/ User defined functions
+## 9.Stored Procedures
 
 -similar to functions
 
