@@ -7,6 +7,8 @@
 
 [SOLID Principles](https://github.com/gablesiak/learning-path/wiki/SOLID-Principles)
 
+[OpenTelemetry](https://github.com/gablesiak/learning-path/wiki/OpenTelemetry)
+
 ### -Go Basis
 
 ### -Snowflake Basis
